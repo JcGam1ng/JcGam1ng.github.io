@@ -93,16 +93,30 @@
 
     tiles.forEach((tile, i) => tile.addEventListener('click', () => open(i)));
     btnClose.addEventListener('click', close);
-    btnPrev.addEventListener('click', () => render(index - 1));
-    btnNext.addEventListener('click', () => render(index + 1));
+
+    // Step to the next/prev *visible* tile — hidden ones (year filter, other
+    // pages of the gallery) are skipped so the viewer never lands on a photo
+    // that is filtered out.
+    const step = (dir: number) => {
+      if (tiles.length === 0) return;
+      let i = index < 0 ? 0 : index;
+      for (let n = 0; n < tiles.length; n++) {
+        i = (i + dir + tiles.length) % tiles.length;
+        if (tiles[i].offsetParent !== null) break; // offsetParent is null when display:none
+      }
+      render(i);
+    };
+
+    btnPrev.addEventListener('click', () => step(-1));
+    btnNext.addEventListener('click', () => step(1));
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) close();
     });
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('is-open')) return;
       if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') render(index - 1);
-      else if (e.key === 'ArrowRight') render(index + 1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
     });
   }
 </script>

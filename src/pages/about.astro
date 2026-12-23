@@ -6,43 +6,40 @@ import { site, social } from "../config";
 // The little "fact" cards are just example fields — rename them, add more, or
 // remove the whole block if you prefer plain prose.
 const facts = [
-    { label: "Currently", line: "Photographer & writer", muted: "Your City, Country" },
-    { label: "Shooting", line: "Digital & 35mm film", muted: "Landscapes, travel, the everyday" },
-    { label: "Since", line: "20XX", muted: "Always learning" },
+    { label: "Currently", line: "Playing, watching, living", muted: "Somewhere online" },
+    { label: "Into", line: "Games & films", muted: "The ordinary joys of a homebody" },
+    { label: "Here for", line: "Recording my life", muted: "One photo, one post at a time" },
 ];
 ---
 
 <Layout
     title="About"
-    description={`About ${site.name} — photographer and writer.`}
+    description={`About ${site.name} — a digital tombstone: games, films, and a life recorded.`}
 >
     <article class="page prose">
         <h1 class="page__title">About</h1>
 
         <p class="lede">
-            I'm {site.name} — a photographer and writer, and the person behind
-            the pictures on this site.
+            I'm {site.name}, and this will be my digital tombstone.
         </p>
 
         <p>
-            This is placeholder copy from the template. Write a few short
-            paragraphs about yourself here: where you're based, what draws you to
-            photography, the cameras or film you like, and what you tend to point
-            a lens at. Keep it personal and brief — a paragraph or three is
-            plenty.
+            I love playing games and watching films — an ordinary homebody, by
+            any honest measure. But more than anything, I love my life, and I
+            want this website to keep a record of it: the days, the moments,
+            and the person I am along the way.
         </p>
 
         <p>
-            Photography is how I slow down and pay attention — to light, weather,
-            and the quiet shape of a place. The galleries here gather what I've
-            seen along the way.
+            A tombstone may sound somber, but this one is meant to be warm — a
+            place where an ordinary life gets to leave its mark, one photo and
+            one post at a time.
         </p>
 
         <p>
-            I write here, too: a <a href="/blog/tech">Tech Blog</a> for notes on
-            tools and building for the web, and a
-            <a href="/blog/photography">Photo Blog</a> of field notes on light,
-            places, and the craft of photography.
+            I write here, too: a <a href="/blog/tech">Tech Blog</a> for notes
+            and tinkering, and a <a href="/blog/photography">Photo Blog</a> for
+            pictures worth keeping.
         </p>
 
         <div class="facts">
@@ -56,6 +53,11 @@ const facts = [
                 ))
             }
         </div>
+
+        <p>
+            Welcome to my world — come in, look around, and stay as long as
+            you like.
+        </p>
 
         <p>
             <a

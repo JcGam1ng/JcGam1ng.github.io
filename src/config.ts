@@ -20,12 +20,10 @@ export const site = {
     'JcGam1ng 的个人网站 — 兴趣、文章与照片。写博客，也把喜欢的照片放进画廊。',
 };
 
-// Left-hand navigation. "Digital" is the home page and shows by default.
-// TODO: 想改分区名字（如 "Analog" → "胶片"）直接改这里的 label 即可。
+// Left-hand navigation. Gallery 是首页。
+// TODO: 想改分区名字直接改这里的 label 即可。
 export const nav: NavItem[] = [
-  { label: 'Digital', href: '/' },
-  { label: 'Analog', href: '/analog' },
-  { label: 'Calendar', href: '/calendar' },
+  { label: 'Gallery', href: '/' },
   { label: 'Tech Blog', href: '/blog/tech' },
   { label: 'Photo Blog', href: '/blog/photography' },
   { label: 'About', href: '/about' },

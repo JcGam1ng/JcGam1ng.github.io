@@ -1428,3 +1428,114 @@ a {
 :root[data-theme='dark'] .prose .token.important {
   color: #fd971f;
 }
+
+/* ── Gallery: year filter + pagination + photo-log captions ───────────── */
+.gallery-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+}
+
+.filter-btn {
+  font-family: var(--serif-body);
+  font-size: 1rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+.filter-btn.is-active {
+  color: #fcfcfb;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* Photo-log caption under each tile: title / date·location / description */
+.g-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.g-title {
+  color: var(--fg);
+  font-size: 1.05rem;
+}
+
+.g-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.g-desc {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.gallery-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 2.2rem;
+  font-family: var(--serif-body);
+  color: var(--muted);
+}
+
+.page-btn {
+  font-family: var(--serif-body);
+  font-size: 1rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.page-btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .gallery-filter {
+    gap: 0.3rem;
+    margin-bottom: 1.1rem;
+  }
+  .filter-btn {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.75rem;
+  }
+  .gallery-pages {
+    gap: 0.8rem;
+  }
+}

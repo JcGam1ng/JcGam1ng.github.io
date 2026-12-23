@@ -9,13 +9,15 @@
 | 想做什么 | 去哪里 |
 |---|---|
 | 改名字、导航栏标签、社交链接 | `src/config.ts` |
-| 往 Digital 画廊放照片 | 图片丢进 `src/assets/digital/`，文件名会自动变成标题（`01-golden-hour.jpg` → "Golden hour"），可加 `01-` 前缀排序 |
-| 往 Analog 画廊放照片 | `src/assets/analog/`，同上 |
-| 往 Calendar 加每月一图 | 图片放 `src/assets/calendar/`（命名 `2026-12.jpg`），再在 `src/data/calendar.ts` 加一行 |
+| 往 Gallery 加照片 | 图片丢进 `src/assets/gallery/` 即自动出现。**文件名带日期则自动识别**：`2026-07-15-lake-fog.jpg` → 日期 2026-07-15 + 标题 "Lake fog"。支持 jpg/png/webp |
+| 给照片加地点/日志描述 | 在 `src/data/gallery.ts` 里按文件名加一条（可选） |
+| 调整 Gallery 每页张数 | `src/components/GalleryGrid.astro` 里的 `PAGE_SIZE`（默认 12） |
 | 写文章（技术博客） | Markdown 文件放进 `src/content/tech/`，文件名即网址 |
 | 写文章（摄影博客） | `src/content/photography/`，同上 |
 | 改关于页 | `src/pages/about.astro` |
 | 改联系页 | `src/pages/contact.astro` |
+
+**Gallery 说明**：顶部年份标签可按年份筛选（无日期的照片归入 "Undated"），底部 Prev/Next 分页。照片按日期从新到旧排列，无日期的排最后。点照片有全屏灯箱（方向键翻页，只翻当前筛选出的照片）。
 
 文章开头需要 frontmatter：
 
@@ -40,9 +42,13 @@ npm run build      # 生产构建 → dist/
 
 ## 部署
 
-推送 `main` 分支后，GitHub Actions（`.github/workflows/deploy.yml`）自动构建并发布，约 1-2 分钟生效。
+```bash
+npm run deploy     # 本地构建 + 把 dist/ 发布到 gh-pages 分支，约 1 分钟后线上生效
+```
 
-> 前提：仓库 Settings → Pages → Source 需选择 **GitHub Actions**。
+GitHub Pages 从 `gh-pages` 分支托管（Settings → Pages → Source: Deploy from a branch → gh-pages / root）。
+
+> 仓库里保留的 `.github/workflows/deploy.yml` 是 GitHub Actions 自动部署的备用方案（当前账号 Actions 被误锁，解锁后可切换回去）。
 
 ## 致谢
 
