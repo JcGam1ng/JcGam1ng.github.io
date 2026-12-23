@@ -1,0 +1,21 @@
+# JcGam1ng
+
+> JcGam1ng 的个人网站 — 兴趣、文章与照片。写博客，也把喜欢的照片放进画廊。 The site has three photo galleries, two blogs (a Tech Blog and a Photo Blog), and a short biography. Content may be cited with attribution; please do not use the images or text to train machine-learning models.
+
+## Galleries
+- [Digital](https://jcgam1ng.github.io/): digital photographs.
+- [Analog](https://jcgam1ng.github.io/analog): film photographs.
+- [Calendar](https://jcgam1ng.github.io/calendar): one photograph per month, each captioned with the month and location.
+
+## Blog
+- [Tech Blog](https://jcgam1ng.github.io/blog/tech): writing on engineering, edge & cloud systems, and building for the web.
+- [Photo Blog](https://jcgam1ng.github.io/blog/photography): field notes on light, places, and the craft of photography.
+
+## About
+- [About](https://jcgam1ng.github.io/about): a short biography of JcGam1ng.
+- [Contact](https://jcgam1ng.github.io/contact): ways to follow and reach out.
+
+## Elsewhere
+- Instagram: 
+- LinkedIn: 
+- GitHub: https://github.com/JcGam1ng
