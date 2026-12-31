@@ -17,7 +17,7 @@ export const site = {
   nameZh: '',
   title: 'JcGam1ng',
   description:
-    'JcGam1ng 的个人网站 — 兴趣、文章与照片。写博客，也把喜欢的照片放进画廊。',
+    'JcGam1ng 的数字墓碑',
 };
 
 // Left-hand navigation. Gallery 是首页。

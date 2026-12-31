@@ -1320,16 +1320,7 @@ a {
   --brand: #b0ba9c; /* matches the dark tree's lighter green */
 }
 
-/* Logo: show the variant matching the active theme. */
-.brand__mark--dark {
-  display: none;
-}
-:root[data-theme='dark'] .brand__mark--light {
-  display: none;
-}
-:root[data-theme='dark'] .brand__mark--dark {
-  display: block;
-}
+/* Logo: single image, shared by both themes. */
 
 /* Theme toggle button (sun/moon icon in the socials row). */
 .theme-toggle {

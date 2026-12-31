@@ -18,6 +18,7 @@ import cormorantDisplay from '@fontsource/cormorant-garamond/files/cormorant-gar
 
 import Sidebar from '../components/Sidebar.astro';
 import BaseSchema from '../components/BaseSchema.astro';
+import seal from '../assets/seal.png';
 import { site } from '../config';
 
 interface Props {
@@ -70,9 +71,9 @@ const year = new Date().getFullYear();
         display: none;
       }
     </style>
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="256x256" />
-    <link rel="icon" href="/favicon-dark.png" type="image/png" sizes="256x256" media="(prefers-color-scheme: dark)" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* Favicon / home-screen icon share the same seal image as the sidebar logo. */}
+    <link rel="icon" href={seal.src} type="image/png" />
+    <link rel="apple-touch-icon" href={seal.src} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
