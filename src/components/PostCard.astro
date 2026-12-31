@@ -2,8 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  post: CollectionEntry<'tech'> | CollectionEntry<'photography'>;
-  base: string; // section URL prefix, e.g. "/blog/tech"
+  post: CollectionEntry<'blog'>;
+  base: string; // section URL prefix, e.g. "/blog"
 }
 const { post, base } = Astro.props;
 

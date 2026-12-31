@@ -24,8 +24,7 @@ export const site = {
 // TODO: 想改分区名字直接改这里的 label 即可。
 export const nav: NavItem[] = [
   { label: 'Gallery', href: '/' },
-  { label: 'Tech Blog', href: '/blog/tech' },
-  { label: 'Photo Blog', href: '/blog/photography' },
+  { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
   { label: 'License', href: '/license' },
@@ -37,4 +36,5 @@ export const social = {
   instagram: '',
   linkedin: '',
   github: 'https://github.com/JcGam1ng',
+  gitee: 'https://gitee.com/JcGam1ng',
 };

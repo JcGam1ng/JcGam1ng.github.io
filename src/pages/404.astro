@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Served by GitHub Pages for every unmatched path (built to docs/404.html at
+// the site root, regardless of build.format). Without this page a static build
+// emits no 404.html at all — Astro's branded "404: Not found" exists only in
+// `astro dev` — so visitors hitting a dead link would get GitHub's generic,
+// navigation-less 404 instead. @astrojs/sitemap skips status-code pages.
+---
+<Layout
+    title="404 — Page not found"
+    description="This page doesn't exist. Head back to the gallery or browse the blog."
+>
+    <article class="page prose">
+        <h1 class="page__title">404</h1>
+
+        <p class="lede">
+            Nothing lives at this address — the link may be old, or the URL
+            mistyped.
+        </p>
+
+        <p>
+            Head back to the <a href="/">gallery</a>, browse the
+            <a href="/blog">blog</a>, or <a href="/contact">get in touch</a> if
+            something seems broken.
+        </p>
+    </article>
+</Layout>

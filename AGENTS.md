@@ -21,16 +21,18 @@
 | 内容                    | 位置                                                                                                                               |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | 站名 / 导航 / 社交链接  | `src/config.ts`（社交留空 `''` 自动隐藏图标）                                                                                      |
-| 画廊（首页）            | 图片丢 `src/assets/gallery/` 即出现（jpg/png 构建时自动转 ≤45KB 的 webp，扩展名会被改），支持年份子文件夹（`gallery/2026/` 递归扫描，纯年份文件夹名可兜底无日期照片的年份）；文件名带日期自动识别，三种粒度：`2026-07-15-x.jpg` / `2026-07-x.jpg` / `2026-x.jpg` |
-| 照片的地点/日志描述     | `src/data/gallery.ts` 按文件名加条目（可选；匹配忽略扩展名，照片构建时会统一转成 .webp）                                           |
+| 画廊（首页）            | 图片丢 `src/assets/gallery/` 即出现（jpg/png 构建时自动转 ≤95KB 的 webp，扩展名会被改），支持年份子文件夹（`gallery/2026/` 递归扫描，纯年份文件夹名可兜底无日期照片的年份）；文件名带日期自动识别，三种粒度：`2026-07-15-x.jpg` / `2026-07-x.jpg` / `2026-x.jpg` |
+| 照片的小注（描述）      | **直接写在图片文件名里**：日期前缀后的文字原样显示（结尾括号包的冗余日期如 `（06-06）` 会自动剥掉）；`src/data/gallery.ts` 仅存可选覆盖（title/date/location/description，按文件名匹配、忽略扩展名） |
 | 画廊每页张数 / 筛选逻辑 | `src/components/GalleryGrid.astro`（`PAGE_SIZE`，默认 12；年份筛选+分页为客户端 JS）                                               |
-| 博客文章                | Markdown 丢 `src/content/tech/` 或 `src/content/photography/`（frontmatter: title / description / pubDate / tags / cover / draft） |
+| 博客文章                | Markdown 丢 `src/content/blog/`（单一 Blog，URL `/blog/<文件名>`；frontmatter: title / description / pubDate / tags / cover / draft） |
 | About                   | `src/pages/about.astro`（"digital tombstone" 个人介绍，中→英已润色）                                                               |
-| Contact                 | `src/pages/contact.astro`（含真实手机号 tel: 卡片；主题 icons 在 `src/components/Icon.astro`）                                     |
-| 图片优化管线            | 源图硬上限 45KB（`prebuild` 跑 `scripts/compress-gallery.mjs`：gallery 统一转 webp 并改扩展名，blog/印章 png 原格式就地压，幂等 manifest 在 `.astro/`），部署 rendition ≤50KB 由 `src/lib/photos.ts` 保证（MAX_WEB=1600，quality 72，Astro 重编码会膨胀 ~10% 所以源图留余量） |
+| Contact                 | `src/pages/contact.astro`（含真实手机号 tel: 卡片 + GitHub/Gitee 链接；社交链接在 `src/config.ts`，icons 在 `src/components/Icon.astro`） |
+| 图片优化管线            | 源图硬上限 95KB（`prebuild` 跑 `scripts/compress-gallery.mjs`：gallery 统一转 webp 并改扩展名，blog/印章 png 原格式就地压，幂等 manifest 在 `.astro/`），部署 rendition ≈≤100KB 由 `src/lib/photos.ts` 保证（MAX_WEB=2048，quality 72，Astro 重编码会膨胀 ~5% 所以源图留余量） |
 
 ## 约定与备注
 
 - **Git 全部由用户本人管理**：助手不执行任何 git 命令（包括 commit / push / worktree / branch 操作）；构建到 dist/ 即止，推送 gh-pages 由用户按 README 的发布流程手动完成
+- 小注直接写进图片文件名（"文件名是什么，描述就是什么"），**照片由用户手动加入** `src/assets/gallery/`，不引入任何外部同步工具/脚本：日期由瓦片单独一行显示，小注文字里不再重复日期；结尾括号包的冗余日期（如 `（06-06）`）代码会自动剥掉。Windows 文件名禁用半角冒号和直引号，用全角 `：` 和 `“”` 替代
+- 瓦片说明只渲染"日期 + 小注"两行，全部 `--muted` 灰字，**永远不用白色/亮色文字**；小注默认 = 文件名日期前缀后的文字（GalleryGrid.astro 的 `desc` 字段，原样不做大小写美化）
 - 页面中用户可自行修改的位置多带 `TODO` 注释
 - 原主题完整英文文档见其仓库 README；本地 `README.md` 是中文速查表

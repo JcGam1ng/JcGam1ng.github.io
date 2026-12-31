@@ -1,47 +1,75 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { site, social } from "../config";
+import { site } from "../config";
 ---
 
 <Layout
-    title="Image licensing"
-    description="Licensing and usage terms for the photographs on this site — every photograph is by the site owner, all rights reserved."
+    title="License"
+    description="Licensing for this site — text under CC BY-NC-SA 4.0, photographs all rights reserved, site code MIT."
 >
     <article class="page prose">
-        <h1 class="page__title">Image licensing</h1>
+        <h1 class="page__title">License</h1>
 
         <p class="lede">
-            Every photograph on this site was made by me, {site.name}{site.nameZh && (
+            Everything here was made by me, {site.name}{site.nameZh && (
                 <> (<span class="name-zh">{site.nameZh}</span>)</>
-            )} — I shoot all of them myself. © {site.name}. All rights reserved.
+            )}. Three kinds of work live on this site, and each has its own terms.
         </p>
 
+        <h2>Writing — CC BY-NC-SA 4.0</h2>
+
         <p>
-            You're welcome to view the images here. They are not licensed for
-            reuse, redistribution, or modification, and they may not be used to
-            train machine-learning models.
+            The blog posts and other text on this site are licensed under
+            <a
+                href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a
+            >. In short: share and adapt them freely for
+            <strong>non-commercial</strong> purposes, as long as you
+            <strong>credit me</strong> and license your remix
+            <strong>under the same terms</strong>.
+        </p>
+
+        <h2>Photographs — all rights reserved</h2>
+
+        <p>
+            Every photograph in the gallery was made by me. Many of them picture
+            family and friends, so they are <strong>not</strong> under the CC
+            license: they may not be copied, redistributed, or modified without my
+            prior written permission, and they may not be used to train
+            machine-learning models.
         </p>
 
         <p>
             <strong
-                >No commercial use is permitted without my prior written
-                permission.</strong
-            > To license a photograph, or to use one for any commercial purpose, please
-            contact me first — I'm glad to discuss it.
+                >No commercial use of the photographs is permitted without my
+                prior written permission.</strong
+            > To license a photograph, please contact me first — I'm glad to
+            discuss it.
+        </p>
+
+        <h2>Site code — MIT</h2>
+
+        <p>
+            The code behind this site is released under the
+            <a
+                href="https://github.com/JcGam1ng/JcGam1ng.github.io/blob/main/LICENSE.md"
+                target="_blank"
+                rel="noopener noreferrer"
+            >MIT license</a
+            >, building on the MIT-licensed
+            <a
+                href="https://github.com/XD-QIN/astro-photo-folio"
+                target="_blank"
+                rel="noopener noreferrer"
+            >astro-photo-folio</a
+            > theme.
         </p>
 
         <p>
-            Get in touch with me, {site.name}, on
-            <a
-                href={social.instagram}
-                target="_blank"
-                rel="noopener noreferrer">Instagram</a
-            > or
-            <a
-                href={social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer">LinkedIn</a
-            >, or through the <a href="/contact">contact page</a>.
+            Get in touch with me, {site.name}, through the
+            <a href="/contact">contact page</a>.
         </p>
     </article>
 </Layout>

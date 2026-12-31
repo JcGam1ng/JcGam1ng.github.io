@@ -2,16 +2,16 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 // Serve web-optimized images only — never the full-resolution original.
-// The repo-size policy keeps every SOURCE image ≤ 50KB / MAX_WEB px long edge
+// The repo-size policy keeps every SOURCE image ≤ ~95KB / MAX_WEB px long edge
 // (enforced by scripts/compress-gallery.mjs at build time — that's what lets
-// the whole photo collection live in git at ~50KB per photo), so renditions
+// the whole photo collection live in git at ~95KB per photo), so renditions
 // can simply mirror the source: every rendition is WebP at ≤ MAX_WEB px, the
 // largest one doubles as the lightbox image, and originals Astro emits while
 // transforming are stripped after the build by strip-unreferenced-assets.mjs.
 // Raise MAX_WEB (and the prebuild script's MAX_EDGE) together for sharper
 // lightboxes — at the cost of repo size per photo.
-export const MAX_WEB = 1600;
-const WIDTHS = [640, 1080, 1600];
+export const MAX_WEB = 2048;
+const WIDTHS = [640, 1080, 1600, 2048];
 
 // Responsive `sizes` for the 2-column 3:2 galleries. Desktop reserves the 300px
 // sidebar; tablet and mobile are full width. This lets the browser fetch a
@@ -57,9 +57,9 @@ export async function renderPhoto(src: ImageMetadata): Promise<RenderedPhoto> {
   if (!widths.includes(cap)) widths.push(cap);
   widths.sort((a, b) => a - b);
 
-  // Quality 72: sources are pre-squeezed to 45KB (scripts/compress-gallery.mjs
-  // leaves ~10% headroom) exactly because this re-encode re-inflates bytes —
-  // at 72 the largest rendition stays ≤ 50KB, with no visible loss on
+  // Quality 72: sources are pre-squeezed to 95KB (scripts/compress-gallery.mjs
+  // leaves ~5% headroom) exactly because this re-encode re-inflates bytes —
+  // at 72 the largest rendition stays ≈ ≤ 100KB, with no visible loss on
   // already-compressed input.
   const renditions = await Promise.all(
     widths.map((w) => getImage({ src, width: w, format: 'webp', quality: 72 }))

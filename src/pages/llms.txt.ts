@@ -9,14 +9,13 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `# ${siteInfo.name}
 
-> ${siteInfo.description} The site has one photo gallery (a dated photo log with year filtering), two blogs (a Tech Blog and a Photo Blog), and a short biography. Content may be cited with attribution; please do not use the images or text to train machine-learning models.
+> ${siteInfo.description} The site has one photo gallery (a dated photo log with year filtering), a blog, and a short biography. Content may be cited with attribution; please do not use the images or text to train machine-learning models.
 
 ## Gallery
 - [Gallery](${url('/')}): photographs as a visual log — each photo has a title, date, and optional notes. Newest first.
 
 ## Blog
-- [Tech Blog](${url('/blog/tech')}): writing on engineering, edge & cloud systems, and building for the web.
-- [Photo Blog](${url('/blog/photography')}): field notes on light, places, and the craft of photography.
+- [Blog](${url('/blog')}): notes on games, films, and whatever else is worth keeping.
 
 ## About
 - [About](${url('/about')}): a short biography of ${siteInfo.name}.
@@ -24,6 +23,7 @@ export const GET: APIRoute = ({ site }) => {
 
 ## Elsewhere
 - GitHub: ${social.github}
+- Gitee: ${social.gitee}
 `;
 
   return new Response(body, {

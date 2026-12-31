@@ -62,9 +62,14 @@ interface Parsed {
   date: string; // 'YYYY-MM-DD', 'YYYY-MM', 'YYYY' or ''
   year: string; // 'YYYY' or 'undated'
   title: string;
+  desc: string;
   location: string;
-  description: string;
 }
+
+// 描述 = 文件名：日期前缀后面的文字**原样**就是小注（不做大小写/连字符美化，
+// 文件名是什么描述就是什么）。唯一的“智能”处理：剥掉结尾括号包住的冗余日期
+// （如 “（06-06）”）——日期由瓦片单独一行显示，描述里不再重复。
+const DATE_TAIL_RE = /(?:\s*[（(]\s*\d{2,4}(?:-\d{1,2}){1,2}\s*[）)])+$/;
 
 const parsed: Parsed[] = Object.entries(files).map(([path, mod]) => {
   const file = path.split('/').pop()!;
@@ -83,8 +88,9 @@ const parsed: Parsed[] = Object.entries(files).map(([path, mod]) => {
     date,
     year: date ? date.slice(0, 4) : 'undated',
     title: prettify(rawTitle) || captionFromFilename(file),
+    // gallery.ts 的 description 仍是可选覆盖；默认描述 = 文件名文字（原样）。
+    desc: (entry?.description ?? fromName.rawTitle).replace(DATE_TAIL_RE, '').trim(),
     location: entry?.location ?? '',
-    description: entry?.description ?? '',
   };
 });
 
@@ -105,7 +111,9 @@ const photos = await Promise.all(
   parsed.map(async (p) => {
     const rendered = await renderPhoto(p.mod.default);
     const where = p.date ? `${p.date}${p.location ? ` · ${p.location}` : ''}` : p.location;
-    const caption = [p.title, where, p.description].filter(Boolean).join(' · ');
+    // 描述与标题同文时 caption 里只保留一份（否则灯箱会把文件名文字重复两遍）。
+    const dup = p.desc.toLowerCase() === p.title.toLowerCase();
+    const caption = [p.title, where, !dup && p.desc].filter(Boolean).join(' · ');
     return { ...rendered, ...p, caption };
   })
 );
@@ -188,7 +196,7 @@ const jsonLd = {
               {(photo.date || photo.location) && (
                 <span class="g-date">{photo.date}{photo.location && ` · ${photo.location}`}</span>
               )}
-              {photo.description && <span class="g-desc">{photo.description}</span>}
+              <span class="g-desc">{photo.desc || photo.title}</span>
             </figcaption>
           </figure>
         ))}

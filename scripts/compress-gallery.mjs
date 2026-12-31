@@ -1,8 +1,8 @@
 // Pre-build image pipeline (runs via the `prebuild` hook, so `npm run build`
 // picks it up automatically).
 //
-// Policy: EVERY committed source image stays ≤ TARGET (50KB), so the repo
-// grows by only ~50KB per photo — small enough to keep photos IN git (no LFS,
+// Policy: EVERY committed source image stays ≤ TARGET (~95KB), so the repo
+// grows by only ~95KB per photo — small enough to keep photos IN git (no LFS,
 // no external hosting) while the deployed site loads fast.
 //
 // - src/assets/gallery/** : normalized to WebP. jpg/png sources are converted
@@ -30,16 +30,15 @@ const GALLERY = join(ASSETS, 'gallery');
 const BLOG = join(ASSETS, 'blog');
 const MANIFEST = join(HERE, '..', '.astro', 'gallery-compress-v2.json');
 
-// 45KB, not 50KB: Astro re-encodes renditions (quality 72) from these sources
+// 95KB, not 100KB: Astro re-encodes renditions (quality 72) from these sources
 // and that re-inflates bytes by up to ~10% — the headroom keeps every deployed
-// rendition ≤ 50KB too, for future photos as well. Both readings of "50KB"
-// stay satisfied (50,000 B cap on deployed files).
-const TARGET = 45_000;
-const MAX_EDGE = 1600; // keep in sync with MAX_WEB in src/lib/photos.ts
-const EDGES = [1600, 1400, 1200, 1080, 960, 840, 720, 640, 560, 480];
+// rendition ≈ ≤ 100KB too, for future photos as well.
+const TARGET = 95_000;
+const MAX_EDGE = 2048; // keep in sync with MAX_WEB in src/lib/photos.ts
+const EDGES = [2048, 1800, 1600, 1400, 1200, 1080, 960, 840, 720, 640, 560, 480];
 const Q_MIN = 50;
 const Q_MAX = 84;
-const EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+const EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 
 async function walk(dir) {
   let out = [];
@@ -131,6 +130,13 @@ async function process(file, { toWebp }) {
   }
 
   const encode = toWebp ? ENCODERS['.webp'] : ENCODERS[ext];
+  if (!encode) {
+    // In-place formats without an encoder (e.g. .avif in blog/) — skip
+    // safely instead of crashing; gallery still handles them via toWebp.
+    console.warn(`  ! skip ${rel}: no in-place encoder for ${ext}`);
+    manifest[key] = { size: info.size, mtimeMs: info.mtimeMs };
+    return;
+  }
   const result = await squeeze(original, encode, TARGET);
 
   // Conversion would grow an already-small file (e.g. a tiny optimized png) —
@@ -158,7 +164,7 @@ async function process(file, { toWebp }) {
   manifest[relative(HERE, target)] = { size: written.size, mtimeMs: written.mtimeMs };
 }
 
-// Gallery: normalize everything to ≤50KB WebP (renaming extensions).
+// Gallery: normalize everything to ≤~95KB WebP (renaming extensions).
 for (const file of await walk(GALLERY)) await process(file, { toWebp: true });
 
 // Blog: in-place, exact filenames are load-bearing (post references).

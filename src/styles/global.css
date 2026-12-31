@@ -1465,7 +1465,8 @@ a {
   outline-offset: 2px;
 }
 
-/* Photo-log caption under each tile: date·location / description */
+/* Photo-log caption under each tile: date·location / note text.
+   The note line is ALWAYS muted — never bright/white, in light or dark mode. */
 .g-caption {
   display: flex;
   flex-direction: column;

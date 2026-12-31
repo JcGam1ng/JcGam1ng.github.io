@@ -6,9 +6,9 @@
 
 | 想做什么 | 去哪里 |
 |---|---|
-| 加照片 | 丢进 `src/assets/gallery/`，可按年份建子文件夹（如 `2026/`）。文件名 `日期-标题`，日期三档按需：`2026-07-15-x.jpg` / `2026-07-x.jpg` / `2026-x.jpg`；文件名没日期的，纯年份文件夹名可兜底年份。**jpg/png 会在构建时自动转成 ≤45KB 的 .webp（扩展名会被改掉），原图请自己另存** |
-| 照片加描述 | `src/data/gallery.ts` 按文件名加一条（可选；匹配忽略扩展名，写原扩展名或 .webp 都行） |
-| 写文章 | Markdown 放 `src/content/tech/` 或 `src/content/photography/`，文件名即网址 |
+| 加照片 | 丢进 `src/assets/gallery/`，可按年份建子文件夹（如 `2026/`）。文件名 = `日期-小注`，日期三档按需：`2026-07-15-x.jpg` / `2026-07-x.jpg` / `2026-x.jpg`；**日期前缀后面的文字就是小注，原样显示**。文件名没日期的，纯年份文件夹名可兜底年份。注意 Windows 文件名不能用半角冒号和直引号，小注里的 `:` 和 `"` 请写成全角 `：` 和 `“”`。**jpg/png 会在构建时自动转成 ≤95KB 的 .webp（扩展名会被改掉），原图请自己另存** |
+| 改照片小注 | 重命名图片文件即可（日期前缀后的文字 = 小注）。`src/data/gallery.ts` 只在文件名表达不了时才加覆盖条目（location / 覆盖日期 / 覆盖文字；可选；匹配忽略扩展名，写原扩展名或 .webp 都行） |
+| 写文章 | Markdown 放 `src/content/blog/`，文件名即网址（`/blog/<文件名>`） |
 | 文章配图 | 图片丢 `src/assets/blog/`（构建时原格式就地压到 ≤45KB，**不改名**，引用不会失效），文章里写 `<Photo src="文件名.jpg" caption="说明" />` |
 | 站名 / 导航 / 社交链接 | `src/config.ts`（社交留空 `''` 自动隐藏图标） |
 | About / Contact 页 | `src/pages/about.astro` / `src/pages/contact.astro` |

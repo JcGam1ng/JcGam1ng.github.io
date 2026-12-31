@@ -1,13 +1,12 @@
 # JcGam1ng
 
-> JcGam1ng 的个人网站 — 兴趣、文章与照片。写博客，也把喜欢的照片放进画廊。 The site has one photo gallery (a dated photo log with year filtering), two blogs (a Tech Blog and a Photo Blog), and a short biography. Content may be cited with attribution; please do not use the images or text to train machine-learning models.
+> JcGam1ng 的个人网站 — 兴趣、文章与照片。写博客，也把喜欢的照片放进画廊。 The site has one photo gallery (a dated photo log with year filtering), a blog, and a short biography. Content may be cited with attribution; please do not use the images or text to train machine-learning models.
 
 ## Gallery
 - [Gallery](https://jcgam1ng.github.io/): photographs as a visual log — each photo has a title, date, and optional notes. Newest first.
 
 ## Blog
-- [Tech Blog](https://jcgam1ng.github.io/blog/tech): writing on engineering, edge & cloud systems, and building for the web.
-- [Photo Blog](https://jcgam1ng.github.io/blog/photography): field notes on light, places, and the craft of photography.
+- [Blog](https://jcgam1ng.github.io/blog): notes on games, films, and whatever else is worth keeping.
 
 ## About
 - [About](https://jcgam1ng.github.io/about): a short biography of JcGam1ng.
@@ -15,3 +14,4 @@
 
 ## Elsewhere
 - GitHub: https://github.com/JcGam1ng
+- Gitee: https://gitee.com/JcGam1ng

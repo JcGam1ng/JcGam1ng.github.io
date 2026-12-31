@@ -1,15 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { site, social } from "../config";
-
-// ── Edit everything below to tell your own story. ───────────────────────────
-// The little "fact" cards are just example fields — rename them, add more, or
-// remove the whole block if you prefer plain prose.
-const facts = [
-    { label: "Currently", line: "Playing, watching, living", muted: "Somewhere online" },
-    { label: "Into", line: "Games & films", muted: "The ordinary joys of a homebody" },
-    { label: "Here for", line: "Recording my life", muted: "One photo, one post at a time" },
-];
 ---
 
 <Layout
@@ -37,22 +28,9 @@ const facts = [
         </p>
 
         <p>
-            I write here, too: a <a href="/blog/tech">Tech Blog</a> for notes
-            and tinkering, and a <a href="/blog/photography">Photo Blog</a> for
-            pictures worth keeping.
+            I write here, too: the <a href="/blog">Blog</a> collects notes on
+            code, games, films, and whatever else is worth keeping.
         </p>
-
-        <div class="facts">
-            {
-                facts.map((f) => (
-                    <section class="fact">
-                        <h2 class="fact__label">{f.label}</h2>
-                        <p class="fact__line">{f.line}</p>
-                        <p class="fact__muted">{f.muted}</p>
-                    </section>
-                ))
-            }
-        </div>
 
         <p>
             Welcome to my world — come in, look around, and stay as long as
