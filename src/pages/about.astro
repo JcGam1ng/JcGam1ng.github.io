@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, social } from "../config";
+
+// ── Edit everything below to tell your own story. ───────────────────────────
+// The little "fact" cards are just example fields — rename them, add more, or
+// remove the whole block if you prefer plain prose.
+const facts = [
+    { label: "Currently", line: "Playing, watching, living", muted: "Somewhere online" },
+    { label: "Into", line: "Games & films", muted: "The ordinary joys of a homebody" },
+    { label: "Here for", line: "Recording my life", muted: "One photo, one post at a time" },
+];
+---
+
+<Layout
+    title="About"
+    description={`About ${site.name} — a digital tombstone: games, films, and a life recorded.`}
+>
+    <article class="page prose">
+        <h1 class="page__title">About</h1>
+
+        <p class="lede">
+            I'm {site.name}, and this will be my digital tombstone.
+        </p>
+
+        <p>
+            I love playing games and watching films — an ordinary homebody, by
+            any honest measure. But more than anything, I love my life, and I
+            want this website to keep a record of it: the days, the moments,
+            and the person I am along the way.
+        </p>
+
+        <p>
+            A tombstone may sound somber, but this one is meant to be warm — a
+            place where an ordinary life gets to leave its mark, one photo and
+            one post at a time.
+        </p>
+
+        <p>
+            I write here, too: a <a href="/blog/tech">Tech Blog</a> for notes
+            and tinkering, and a <a href="/blog/photography">Photo Blog</a> for
+            pictures worth keeping.
+        </p>
+
+        <div class="facts">
+            {
+                facts.map((f) => (
+                    <section class="fact">
+                        <h2 class="fact__label">{f.label}</h2>
+                        <p class="fact__line">{f.line}</p>
+                        <p class="fact__muted">{f.muted}</p>
+                    </section>
+                ))
+            }
+        </div>
+
+        <p>
+            Welcome to my world — come in, look around, and stay as long as
+            you like.
+        </p>
+
+        <p>
+            <a
+                class="text-link"
+                href={social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Find me elsewhere →
+            </a>
+        </p>
+    </article>
+</Layout>

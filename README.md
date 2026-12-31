@@ -1,0 +1,49 @@
+# JcGam1ng.github.io
+
+个人网站（照片画廊 / 博客）：https://JcGam1ng.github.io
+
+## 改内容
+
+| 想做什么 | 去哪里 |
+|---|---|
+| 加照片 | 丢进 `src/assets/gallery/`，可按年份建子文件夹（如 `2026/`）。文件名 `日期-标题`，日期三档按需：`2026-07-15-x.jpg` / `2026-07-x.jpg` / `2026-x.jpg`；文件名没日期的，纯年份文件夹名可兜底年份。**jpg/png 会在构建时自动转成 ≤45KB 的 .webp（扩展名会被改掉），原图请自己另存** |
+| 照片加描述 | `src/data/gallery.ts` 按文件名加一条（可选；匹配忽略扩展名，写原扩展名或 .webp 都行） |
+| 写文章 | Markdown 放 `src/content/tech/` 或 `src/content/photography/`，文件名即网址 |
+| 文章配图 | 图片丢 `src/assets/blog/`（构建时原格式就地压到 ≤45KB，**不改名**，引用不会失效），文章里写 `<Photo src="文件名.jpg" caption="说明" />` |
+| 站名 / 导航 / 社交链接 | `src/config.ts`（社交留空 `''` 自动隐藏图标） |
+| About / Contact 页 | `src/pages/about.astro` / `src/pages/contact.astro` |
+
+文章开头需要 frontmatter：
+
+```yaml
+---
+title: '标题'
+description: '一两句话简介'
+pubDate: 2026-12-31
+tags: ['标签']                        # 可选
+cover: '../../assets/blog/xxx.jpg'   # 可选封面
+draft: true                          # true 则不发布，可省略
+---
+```
+
+## 命令
+
+```bash
+npm install        # 首次
+npm run dev        # 本地预览 http://localhost:4321，改文件热更新
+npm run build      # 压缩源图 + 构建 → docs/
+npm run preview    # 本地预览构建成品（docs/）
+```
+
+## 发布（自己执行 git）
+
+只有 `main` 一个分支。GitHub Pages 的 Source 指向 **main 的 /docs 文件夹**——`docs/` 里的内容就是网站，随源码一起提交。发布就是普通的 push：
+
+```bash
+npm run build         # 压缩源图 + 构建 → docs/
+git add -A
+git commit -m "..."
+git push              # 推上后约 1 分钟线上生效
+```
+
+仓库根的 `.nojekyll` 用于关闭 Pages 的 Jekyll 处理（否则 `_astro/` 目录不会上线）。

@@ -1,0 +1,18 @@
+# build output is committed: docs/ (GitHub Pages serves main's /docs folder)
+.output/
+
+# dependencies
+node_modules/
+
+# astro cache
+.astro/
+
+# logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# os
+.DS_Store
+Thumbs.db
